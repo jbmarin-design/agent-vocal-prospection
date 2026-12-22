@@ -128,6 +128,11 @@ class Scenario(BaseModel):
     titre: str
     prospect: str = Field(description="Rôle et déroulé, donnés au Claude qui joue le prospect")
     contact: str = Field(default="", description="Décideur connu de la fiche prospect (vide : inconnu)")
+    etablissement: str = Field(default="EHPAD Les Tilleuls (simulation)", description="Nom de la fiche prospect")
+    ville: str = "Auch"
+    voix: str = Field(default="", description="Essais en voix : voix du prospect (outils/essais_voix.py)")
+    message: str = Field(default="", description="Essais en voix : texte lu d'une traite au décroché (répondeur, SVI)")
+    decroche: str = Field(default=PICKUP_LINE, description="Première phrase du prospect")
     max_tours: int = 14
     attendu: Attendu = Field(default_factory=Attendu)
     a_valider: str = Field(default="", description="Ce qu'un humain doit vérifier en lisant la transcription")
@@ -148,6 +153,7 @@ class SimulationResult(BaseModel):
     checks: list[Check] = Field(default_factory=list)
     erreur: str = ""
     documentation: str = Field(default="", description="Email relevé pour une documentation demandée")
+    mesures: dict[str, Any] = Field(default_factory=dict, description="Essais en voix : durée, délais, caractères")
     longues: list[str] = Field(default_factory=list, description="Répliques de l'agent de plus de 30 mots")
 
     @property
@@ -161,7 +167,8 @@ def load_scenarios(campaign_id: str, settings: Settings | None = None) -> list[S
     if not path.exists():
         raise FileNotFoundError(f"pas de scénarios pour la campagne {campaign_id} : {path}")
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return [Scenario.model_validate(s) for s in data.get("scenarios", [])]
+    commun = data.get("commun", {})  # champs repris par chaque scénario (établissement, ville…)
+    return [Scenario.model_validate({**commun, **s}) for s in data.get("scenarios", [])]
 
 
 def _texts(content: Any) -> str:
@@ -234,8 +241,8 @@ async def run_scenario(
     """Joue un appel complet en texte, puis l'analyse post-appel et les contrôles."""
     now = now or datetime.now(UTC)
     prospect = Prospect(
-        id=None, campaign_id=campaign.id, name="EHPAD Les Tilleuls (simulation)", phone="+33562000000",
-        city="Auch", contact_name=scenario.contact, contact_role=campaign.cible.interlocuteur if scenario.contact else "",
+        id=None, campaign_id=campaign.id, name=scenario.etablissement, phone="+33562000000",
+        city=scenario.ville, contact_name=scenario.contact, contact_role=campaign.cible.interlocuteur if scenario.contact else "",
     )
     instructions = build_instructions(
         "appel", campaign, prospect, now=now, attempt=1, rdv_slots=slots,
@@ -252,12 +259,12 @@ async def run_scenario(
         clock[0] += timedelta(seconds=5)
         transcript.append(TranscriptTurn(role=role, text=text, agent="appel" if role == "agent" else "", ts=clock[0]))
 
-    agent_msgs: list[dict[str, Any]] = [{"role": "user", "content": PICKUP_LINE},
+    agent_msgs: list[dict[str, Any]] = [{"role": "user", "content": scenario.decroche},
                                         {"role": "assistant", "content": opening}]
     prospect_msgs: list[dict[str, Any]] = [{"role": "user", "content": "(Le téléphone sonne, tu décroches.)"},
-                                           {"role": "assistant", "content": PICKUP_LINE},
+                                           {"role": "assistant", "content": scenario.decroche},
                                            {"role": "user", "content": opening}]
-    say("prospect", PICKUP_LINE)
+    say("prospect", scenario.decroche)
     say("agent", opening)
     state = CallState(amd_result="human", agent_path=["appel"])
     fin, erreur = "", ""

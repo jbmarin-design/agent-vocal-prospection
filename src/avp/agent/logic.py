@@ -422,7 +422,7 @@ def asks_for_dictation(text: str) -> bool:
 
 _SELF_ID_PATTERN = (
     r"c['’]est (?:bien )?(?:moi|lui|elle)\b|moi-m[êe]me|lui-m[êe]me|elle-m[êe]me|\bmoi m[êe]me\b|"
-    r"je suis (?:le|la) (?:directeur|directrice)"
+    r"je suis (?:le|la) (?:directeur|directrice|maire|secrétaire (?:de|générale? de) (?:la )?mairie)"
 )
 _SELF_ID_BLOCKERS = r"\bmais\b|\bpas\b|\bplus\b|\bmon\b|\bma\b|\?"
 SELF_ID_MAX_WORDS = 7

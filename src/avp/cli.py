@@ -689,6 +689,7 @@ def cmd_simulation(args: argparse.Namespace) -> int:
         for x in scenarios:
             _out(f"  {x.id:<24} {x.titre}")
         return 0
+    scenarios = [x for x in scenarios if not x.message]  # répondeur : en voix seulement
     slots = compute_rdv_slots(campaign, db.utcnow(), timezone=s.timezone)
     _out(f"Simulation de {len(scenarios)} appel(s), campagne {campaign.id} "
          f"(Sarah : {s.llm_realtime_model}, prospect et analyse : {s.llm_analysis_model})…\n")

@@ -7,7 +7,7 @@ Règles (section `rdv` de la campagne) :
 - au plus tôt `delai_min_jours` jours calendaires après maintenant, au plus tard
   `horizon_jours` jours après ;
 - uniquement dans les plages `rdv.plages` (jours ISO + heures), les jours ouvrés
-  hors fériés français (et hors fermetures `extra_closed`) ;
+  hors fériés français (et hors fermetures `extra_closed` et `rdv.dates_exclues`) ;
 - un créneau de `duree_min` minutes doit tenir entièrement dans la plage ;
 - débuts alignés sur le quart d'heure ;
 - aucun chevauchement avec les intervalles `busy` ;
@@ -168,7 +168,7 @@ def compute_rdv_slots(
         out: list[list[datetime]] = []
         d = earliest.date()
         while d <= last_day:
-            if is_business_day(d, extra_closed=extra_closed):
+            if d not in rdv.dates_exclues and is_business_day(d, extra_closed=extra_closed):
                 cands = candidate_slots_for_day(campaign, d, tz, earliest, busy, days_override)
                 if cands:
                     out.append(cands)

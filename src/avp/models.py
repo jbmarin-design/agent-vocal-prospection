@@ -6,6 +6,7 @@ transitent en JSON (dispatch LiveKit, fichiers de transcription, base SQLite).
 
 from __future__ import annotations
 
+import json
 from datetime import date, datetime, time
 from enum import StrEnum
 from typing import Any, Literal
@@ -161,6 +162,7 @@ class RdvPolicy(BaseModel):
         ]
     )
     jours_a_confirmer: list[int] = Field(default_factory=list)
+    dates_exclues: list[date] = Field(default_factory=list)  # jours où la cible est fermée (24 et 31 décembre…)
 
     @field_validator("jours_a_confirmer")
     @classmethod
@@ -392,3 +394,15 @@ class CallAnalysis(BaseModel):
     )
     qualite_appel: int = Field(default=3, ge=1, le=5, description="Qualité de conduite de l'appel par l'agent")
     suggestions_script: list[str] = Field(default_factory=list)
+
+    @field_validator("objections", "points_cles", "suggestions_script", mode="before")
+    @classmethod
+    def _liste_en_texte(cls, v):
+        """Le modèle rend parfois la liste sous forme de texte JSON : on la relit au lieu de perdre l'analyse."""
+        if not isinstance(v, str):
+            return v
+        try:
+            lu = json.loads(v)
+        except ValueError:
+            lu = None
+        return lu if isinstance(lu, list) else [v] if v.strip() else []

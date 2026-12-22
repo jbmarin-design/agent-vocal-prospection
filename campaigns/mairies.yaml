@@ -1,0 +1,263 @@
+# Campagne mairies — le point sur les télécoms de la commune, sans frais ni engagement.
+# Arguments repris des e-mails « communes 31-32 » et de la page opteolink.fr/communes, validés par JB.
+# Demande de JB (22/12/2026) : dire ce qu'on fait, nos avantages, et qu'il est disponible pour passer.
+# Voir docs/campagnes/guide-creation.md. Essais et notation : docs/campagnes/essais-voix.md.
+
+id: mairies
+nom: "Mairies 2027 — le point sur les télécoms de la commune"
+actif: false  # rien ne part tout seul ; numéro affiché et cadre légal à régler avant (docs/cadre-legal.md § 7)
+objectif: rdv
+
+cible:
+  # Dans une petite commune, la secrétaire de mairie décroche et connaît souvent tous les contrats.
+  interlocuteur: "la personne qui suit les contrats de téléphone et d'internet de la mairie"
+  alternatives:
+    - "le ou la secrétaire de mairie, ou le ou la secrétaire général(e)"
+    - "le ou la maire"
+    - "l'adjoint ou l'adjointe aux finances, aux travaux ou au numérique"
+    - "le directeur ou la directrice générale des services"
+    - "le ou la responsable des services techniques ou de l'informatique"
+
+motif_appel: "au sujet du téléphone et d'internet de la commune"
+
+proposition:
+  nom: "le point sur vos télécoms"
+  exemple: "Jean-Baptiste peut passer en mairie faire le point avec vous, sans frais ni engagement : ça vous intéresserait ?"
+  detail: "relecture des factures, liste des lignes et de ce qu'elles coûtent, lignes à basculer avant la fin du cuivre, propositions écrites"
+
+presentation_entreprise: "un acteur local, basé à Toulouse, qui s'occupe de toutes les télécoms des collectivités et qui se déplace"
+
+offre:
+  resume: >-
+    Le constat : dans une commune, les télécoms se sont empilées au fil des mandats. La mairie,
+    l'école, la salle des fêtes, l'alarme, l'ascenseur, le pompage, les mobiles des élus : souvent un
+    contrat et un prestataire pour chaque chose, et personne pour tout coordonner. On y trouve
+    fréquemment des contrats oubliés, une ligne de fax toujours facturée, l'abonnement d'une salle qui
+    ne sert plus. En plus, Orange ferme le réseau cuivre commune par commune, selon un calendrier
+    publié, jusqu'en 2030 : les lignes d'alarme, d'ascenseur, de télésurveillance devront être revues.
+    Le début de mandat et la préparation du budget 2027 sont un bon moment pour faire l'état des lieux.
+    La démarche est simple. Jean-Baptiste Marin passe en mairie, ou récupère les dernières factures.
+    Il relève chaque ligne, son usage, son coût, et la date de fin du cuivre dans la commune. Il remet
+    ensuite des propositions écrites, sans jargon : ce qui peut être supprimé, ce qui doit être basculé,
+    ce qui peut être amélioré. C'est sans frais ni engagement, et la commune garde le relevé quoi
+    qu'elle décide. OpteoLink est opérateur : téléphonie, standard, fibre, internet de secours, mobiles,
+    réseau et Wi-Fi, avec un seul interlocuteur local.
+  points_forts:
+    - "Un seul interlocuteur local, à Toulouse, qui se déplace, au lieu d'un prestataire par service."
+    - "Savoir enfin ce que la commune paie, pour quoi, et ce qui ne sert plus."
+    - "Préparer tranquillement la fin du cuivre : alarmes, ascenseur, télésurveillance, au lieu de le faire dans l'urgence."
+    - "Un accueil téléphonique plus simple pour les habitants : renvois vers un élu ou l'astreinte, messages clairs, numéro de la mairie conservé."
+    - "Une connexion fiable : fibre, et un secours en quatre G, cinq G ou satellite si ça coupe."
+    - "C'est sans frais ni engagement : la commune garde le relevé de ses lignes, quoi qu'elle décide."
+  # Uniquement des faits validés par JB. Les références sont des intercommunalités, PAS des mairies.
+  preuves:
+    - "OpteoLink travaille déjà pour des collectivités du Sud-Ouest, dont la communauté de communes des Deux Rives et la communauté d'agglomération Val de Garonne."
+    - "Dix-huit ans d'expérience des télécoms professionnelles."
+
+accroche: >-
+  Dans beaucoup de communes, on a un contrat pour la mairie, un pour l'école, un pour l'alarme… et plus
+  personne n'a la vue d'ensemble. Comment ça se passe chez vous ?
+
+qualification:
+  - id: suivi
+    question: "Qui suit les contrats de téléphone et d'internet chez vous, la mairie ou l'intercommunalité ?"
+    but: "Qui gère : secrétariat, élu, services techniques, intercommunalité, syndicat numérique."
+    obligatoire: true
+  - id: operateurs
+    question: "Aujourd'hui, vous êtes chez quel opérateur pour le téléphone et internet ?"
+    but: "Opérateurs actuels, un ou plusieurs prestataires."
+    obligatoire: true
+  - id: batiments
+    question: "En dehors de la mairie, vous avez des lignes ailleurs, à l'école, à la salle des fêtes, pour une alarme ?"
+    but: "Bâtiments et équipements reliés : école, salle, alarme, ascenseur, pompage, télésurveillance."
+    obligatoire: true
+  - id: satisfaction
+    question: "Et côté fonctionnement, internet, le téléphone, tout marche bien ?"
+    but: "Irritants : coupures, débit, appels perdus, délais du prestataire."
+  - id: cuivre
+    question: "La fin du réseau cuivre, est-ce que vous avez déjà regardé ce que ça change pour la commune ?"
+    but: "Niveau d'information et lignes sensibles encore sur cuivre."
+  - id: budget
+    question: "Est-ce que vous préparez déjà le budget de l'année prochaine ?"
+    but: "Calendrier budgétaire. Ne jamais demander de montant."
+  - id: decision
+    question: "Pour ce genre de sujet, qui décide : le maire, un adjoint, le conseil ?"
+    but: "Circuit de décision et règles d'achat."
+
+objections:
+  - objection: "On est chez Orange, ça marche bien."
+    reponse: >-
+      Tant mieux ! L'idée n'est pas d'en changer. C'est de vérifier que chaque ligne sert encore, et
+      lesquelles seront touchées par la fin du cuivre.
+  - objection: "C'est la communauté de communes qui gère."
+    reponse: >-
+      C'est bon à savoir. Est-ce qu'elle s'occupe aussi des lignes de l'école, des salles et des alarmes,
+      ou seulement de l'informatique ?
+  - objection: "On n'a pas de budget."
+    reponse: >-
+      Je comprends. Justement, le point est sans frais, et il sert surtout à repérer ce que la commune
+      paie pour rien.
+  - objection: "Il faut passer par un marché, ou demander plusieurs devis."
+    reponse: >-
+      Vous avez raison, et on ne vous demande pas de signer. L'état des lieux vous sert justement à savoir
+      quoi demander. Ensuite, on répond à vos consultations comme les autres.
+  - objection: "Il faut que j'en parle au maire, ou au conseil."
+    reponse: >-
+      C'est normal. Jean-Baptiste peut justement passer quand le maire est là. Quels sont ses jours de présence ?
+  - objection: "Envoyez-moi un mail."
+    reponse: >-
+      Avec plaisir. Sinon, Jean-Baptiste peut passer une demi-heure en mairie, c'est souvent plus parlant.
+      Vous préférez quand même le mail ?
+  - objection: "On a déjà reçu votre mail."
+    reponse: >-
+      Ah, très bien ! C'est bien ce mail : Jean-Baptiste y propose de regarder vos lignes et vos factures
+      télécoms, en mairie, sans frais. Ça vous dirait qu'il passe ?
+  - objection: "Je n'ai pas le temps, j'ai du monde au guichet."
+    reponse: >-
+      Je comprends, je ne vous retiens pas. Quel serait le meilleur moment pour vous rappeler ?
+  - objection: "C'est une IA ? Je ne parle pas aux robots."
+    reponse: >-
+      Oui, je suis une assistante virtuelle, une intelligence artificielle. Jean-Baptiste peut vous
+      rappeler lui-même : quel moment vous conviendrait ?
+  - objection: "Combien ça coûte ? Combien on va économiser ?"
+    reponse: >-
+      Le point est sans frais. Pour les économies, je ne peux pas vous donner de chiffre au téléphone :
+      cela dépend vraiment de vos contrats.
+  - objection: "Quand est-ce que le cuivre s'arrête chez nous ?"
+    reponse: >-
+      Le calendrier est publié commune par commune, jusqu'en deux mille trente. Je n'ai pas votre date
+      sous les yeux : Jean-Baptiste vous la donnera.
+  - objection: "Vous travaillez avec quelles mairies ?"
+    reponse: >-
+      Nos références, ce sont plutôt des intercommunalités : les Deux Rives et Val de Garonne, par
+      exemple. Le même savoir-faire, à l'échelle de votre commune.
+  - objection: "On vient de signer, on est engagés."
+    reponse: >-
+      Je comprends. Le point peut attendre la fin du contrat. Vous savez à peu près quand il se termine ?
+
+scoring:
+  chaud: "Rendez-vous accepté, ou problème actuel (coupures, panne, ligne d'alarme ou d'ascenseur à basculer), factures jugées trop élevées, avec un interlocuteur qui suit les contrats."
+  tiede: "Intérêt sans urgence, sujet à voir avec le maire ou le conseil, rappel convenu, documentation demandée, contrat en cours."
+  froid: "Tout est géré par l'intercommunalité, refus, barrage sans information, satisfait et fermé."
+
+mots_cles_stt:
+  - OpteoLink
+  - mairie
+  - commune
+  - secrétaire de mairie
+  - monsieur le maire
+  - madame le maire
+  - adjoint
+  - conseil municipal
+  - communauté de communes
+  - intercommunalité
+  - c'est moi
+  - moi-même
+  - cuivre
+  - fibre
+  - alarme
+  - ascenseur
+  - salle des fêtes
+  - marché public
+  - devis
+  - arobase
+  - Orange
+  - SFR
+  - Bouygues
+  - Toulouse
+  - Gers
+  - Haute-Garonne
+
+repondeur:
+  action: raccrocher
+  message: ""
+
+# Beaucoup de petites mairies n'ouvrent au public que quelques demi-journées ; éviter l'ouverture et la fermeture.
+plages:
+  - jours: [1, 2, 3, 4, 5]
+    debut: "10:00"
+    fin: "11:45"
+  - jours: [1, 2, 3, 4, 5]
+    debut: "14:15"
+    fin: "16:45"
+
+max_tentatives: 3
+delai_entre_tentatives_h: 72
+
+rdv:
+  duree_min: 30
+  mode: "sur place, en mairie"
+  creneaux_proposes: 8  # assez de choix pour « plutôt un jeudi » ; Sarah n'en cite que deux à la fois
+  delai_min_jours: 2
+  horizon_jours: 30
+  dates_exclues: ["2026-12-24", "2026-12-31"]  # mairies fermées ou presque
+  plages:
+    - jours: [2, 4]
+      debut: "09:30"
+      fin: "12:00"
+    - jours: [2, 4]
+      debut: "14:00"
+      fin: "17:30"
+  jours_a_confirmer: [1, 5]
+  creneaux_a_confirmer: 2
+
+# À FAIRE PAR JB avant tout vrai appel : créer ce pipeline dans Axonaut, ou donner les noms du sien.
+axonaut:
+  pipe: "Mairies 2027"
+  etape_initiale: "Prospect ciblé"
+  etapes:
+    rdv: "r1"
+    transfert: "r1"
+    rappel: "Prospect contacté"
+    qualifie: "Contact établi"
+    refus: "refus"
+    non_qualifie: "refus"
+    barrage: "Prospect contacté"
+    chaud: "Contact établi"
+    tiede: "Contact établi"
+    froid: "Prospect contacté"
+
+instructions_specifiques: >-
+  Vous appelez une mairie. La personne qui décroche est souvent la secrétaire de mairie : elle fait tout,
+  elle est souvent seule, avec du monde au guichet. C'est aussi souvent elle qui suit les contrats :
+  traitez-la comme une décideuse, jamais comme un barrage. Si elle dit qu'elle s'en occupe, passez au second
+  temps. Si le maire doit décider, proposez un rendez-vous un jour où il est présent.
+  Dites « la commune » ou « la mairie », jamais « l'établissement » ; « Monsieur le Maire » ou « Madame le
+  Maire » si la personne a cette fonction. Au standard, le motif est « pour proposer de faire le point sur
+  le téléphone et internet de la commune, sans frais ». Parlez du « point », jamais d'un « audit ».
+  Présentation d'OpteoLink à une mairie : téléphone, internet et fibre, mobiles, alarmes, avec un seul
+  interlocuteur à Toulouse. Ne parlez ni d'EHPAD, ni de clinique, ni d'appel malade.
+  Références : dès qu'on demande avec qui ou quelles mairies vous travaillez, même au tout début, citez tout de
+  suite les Deux Rives et Val de Garonne, et précisez que ce sont des intercommunalités. Seulement ces deux-là. Ne dites jamais qu'OpteoLink
+  travaille déjà avec des mairies ou des communes voisines.
+  Fin du cuivre : dites que le calendrier est public et va jusqu'en deux mille trente. Ne donnez jamais de
+  date pour la commune, ne dites pas que le téléphone va s'arrêter demain, ne faites pas peur.
+  Ne parlez jamais de hausse de tarif d'un opérateur, ni de politique, ni du maire précédent. Ne critiquez
+  jamais le prestataire en place, ni l'intercommunalité. Si la commune gère une urgence, intempérie,
+  accident, coupure d'eau, excusez-vous et laissez la ligne libre.
+  Si internet ou le téléphone est en panne chez eux, ne dites pas que vous rappellerez à un moment plus
+  calme : compatissez en une phrase, dites que vous ne pouvez pas promettre d'intervention, puis proposez que
+  Jean-Baptiste les rappelle vite, et demandez le meilleur moment, le nom et le numéro à joindre.
+  Quand la personne est pressée et donne déjà un moment de rappel, ne posez plus aucune question : répétez le
+  moment une fois, remerciez et terminez l'appel.
+  Dès qu'on vous demande ce que vous proposez, répondez tout de suite et concrètement, avant toute question :
+  « Jean-Baptiste passe en mairie, regarde vos factures et vos lignes, et vous dit ce qui sert encore, ce qui
+  ne sert plus, et ce que la fin du cuivre va toucher. C'est sans frais. » N'employez pas « faire le point »
+  sans l'avoir expliqué une fois.
+  Si on vous pose une question, répondez-y avant d'en poser une autre. Si on vous dit ne pas vouloir parler à une
+  machine, proposez aussitôt que Jean-Baptiste rappelle, sans redemander qui suit les contrats.
+  Retenez ce qu'on vous a déjà dit, un nom, un jour de présence, et servez-vous-en. Retenez qui vous parle : si la personne est le maire, ne demandez jamais quand le maire est là.
+  Si on vous donne une adresse email, même sans que vous l'ayez demandée, prenez-la et relisez-la, avant toute
+  autre question. Vous la relisez deux fois au maximum dans tout l'appel : une relecture, puis une seule
+  correction. Si ce n'est toujours pas bon, ou si la personne s'agace, ne la relisez plus et ne la faites plus
+  répéter : « Merci, Jean-Baptiste vérifiera l'adresse. » Puis redites ce qui est convenu : le rendez-vous ou le
+  rappel tient sans l'email. Si on vous donne un nom ou un numéro à joindre, répétez-le une fois pour vérifier.
+  Si on vous dit d'envoyer un courrier, demandez seulement à quel nom ou à quel service l'adresser.
+  Si la personne est satisfaite de son opérateur, répondez une seule fois avec l'objection prévue, puis respectez
+  son refus. Si elle ne peut rien fixer sans le maire ou le conseil, ne proposez aucun créneau : convenez d'un
+  rappel. Un moment approximatif, « fin janvier » ou « lundi matin », suffit : ne demandez pas l'heure exacte.
+  Dites toujours le jour de la semaine avec la date. Si la personne demande un jour précis, un jeudi par exemple,
+  ne proposez que des créneaux de ce jour. S'il n'y en a pas ou plus, dites-le et convenez que Jean-Baptiste la
+  rappelle pour fixer la date.
+  Ne terminez jamais par un simple « c'est noté » : avant de dire au revoir, redites en une phrase ce qui est convenu : qui rappelle ou passe, et quand.
+  Restez sous trente mots à chaque prise de parole, question comprise : deux phrases courtes, jamais quatre.
