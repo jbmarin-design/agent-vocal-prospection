@@ -25,7 +25,7 @@ orchestrateur (avp run / avp call test) ──► LiveKit server + LiveKit SIP (
      AMD + « Allô ? » si décroché silencieux · agents AgentAccueil → AgentDecideur (handoff)
         │
         ▼ fin d'appel : data/transcripts/<call_id>.json + SQLite (data/avp.db)
-   post-appel : analyse Claude Sonnet 5.5 (score chaud/tiède/froid) → Axonaut (événement, opportunité,
+   post-appel : analyse Claude Sonnet 5.6 (score chaud/tiède/froid) → Axonaut (événement, opportunité,
    contacts, tâches de relance) + Google Agenda (RDV, invitation client)
 ```
 

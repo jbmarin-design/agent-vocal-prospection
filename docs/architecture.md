@@ -65,7 +65,7 @@ avp (planificateur)                LiveKit                     agent-worker     
       │                                │                              │ AgentAppel (standard puis décideur)
       │                                │                              │ outils : rdv, rappel, transfert, opposition, fin
       │                                │                              │ fin d'appel → écrit CallRecord + transcription
-      │  avp postcall (Sonnet 5.5) ◄───────────── SQLite ─────────────┘
+      │  avp postcall (Sonnet 5.6) ◄───────────── SQLite ─────────────┘
       │  → événement + opportunité + tâche Axonaut
 ```
 
@@ -82,7 +82,7 @@ avp (planificateur)                LiveKit                     agent-worker     
    - **Aucun outil de prise de notes ni de RDV** : contacts, rappel, réponses de qualification et rendez-vous (créneau validé contre la liste proposée, sinon « à confirmer ») sont extraits de la transcription par l'analyse post-appel (étape 7). Avec des outils, Haiku oubliait de les appeler ou retardait sa réplique (tests des 16 et 17/10/2026).
    - **Fin d'appel déterministe** : `terminer_appel` puis la formule d'au revoir fixe (`CLOSING_LINE`) et le raccrochage. Filets de sécurité du worker si l'outil n'est pas appelé : l'agent a dit au revoir, ou le prospect a remercié et l'agent n'attend plus de réponse ; trois secondes sans reprise de la conversation, et l'appel se termine.
 6. **Fin d'appel** : le worker sérialise l'état (`CallState`) et l'historique de conversation dans `data/transcripts/<call_id>.json`, met à jour `calls` et `prospects` (statut, tentative suivante), puis supprime la room, ce qui raccroche.
-7. **Post-appel** : `avp postcall run` (en boucle dans le démon) lit les appels `analysis_status='en_attente'`. Claude Sonnet 5.5 renvoie une analyse structurée (score, résumé, objections, prochaine action, et les contacts, rappel et réponses extraits de la transcription, reportés dans `CallState` par `apply_analysis`), puis Axonaut est mis à jour :
+7. **Post-appel** : `avp postcall run` (en boucle dans le démon) lit les appels `analysis_status='en_attente'`. Claude Sonnet 5.6 renvoie une analyse structurée (score, résumé, objections, prochaine action, et les contacts, rappel et réponses extraits de la transcription, reportés dans `CallState` par `apply_analysis`), puis Axonaut est mis à jour :
    - un événement `nature=3` (appel) sur la société ;
    - l'étape d'opportunité selon le mapping de la campagne ;
    - une tâche de rappel, et une tâche de relance si une échéance lointaine est citée (fin de contrat).
@@ -125,7 +125,7 @@ Tables SQLite : `prospects`, `calls`, `optout`, `meta` (version du schéma).
 | Trunk **statique** XiVO ↔ livekit-sip | Authentification par IP, sans REGISTER : c'est la configuration la plus robuste, que JB maîtrise. Le XiVO garde la main sur la sortie opérateur, le présentateur du numéro, la taxation et l'enregistrement. |
 | **Deepgram nova-3** (fr) | La meilleure latence en streaming français à ce jour, avec la détection de mots-clés (XiVO, EHPAD, antifugue…). |
 | **Claude Haiku 4.5** pendant l'appel | Le modèle Claude le plus rapide (`claude-haiku-4-5-20251001`). La latence s'entend au téléphone. |
-| **Claude Sonnet 5.5** après l'appel | Une meilleure analyse sans contrainte de latence (`claude-sonnet-5-5`). |
+| **Claude Sonnet 5.6** après l'appel | Une meilleure analyse sans contrainte de latence (`claude-sonnet-5-6`, effort `high` réglable par `LLM_ANALYSIS_EFFORT`). |
 | **Cartesia sonic** (défaut) ou **ElevenLabs** | Une synthèse française naturelle et rapide. Le fournisseur se change dans `.env`. |
 | **Silero VAD + turn detector multilingue** | Une détection de fin de tour robuste : on évite de couper la parole au prospect. |
 | **SQLite** | Le volume est modeste (centaines d'appels par mois), sans serveur à maintenir, avec une sauvegarde par simple copie. |

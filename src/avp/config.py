@@ -53,7 +53,9 @@ class Settings(BaseSettings):
     # Claude Haiku 5.5 et suivants uniquement (ignorés sur Haiku 4.5) : réflexion et effort.
     llm_realtime_thinking: Literal["disabled", "adaptive"] = "disabled"
     llm_realtime_effort: Literal["low", "medium", "high"] = "low"
-    llm_analysis_model: str = "claude-sonnet-5-5"
+    llm_analysis_model: str = "claude-sonnet-5-6"
+    # Sonnet 5.6 réfléchit par défaut en `medium` (Sonnet 5.5 : `high`) : on garde `high` pour l'analyse.
+    llm_analysis_effort: Literal["low", "medium", "high", "xhigh", "max"] = "high"
     stt_provider: Literal["deepgram", "cartesia"] = "deepgram"
     deepgram_api_key: str = ""
     stt_model: str = Field(default="nova-3", description="Deepgram : nova-3 ; Cartesia : ink-whisper")

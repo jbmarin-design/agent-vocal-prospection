@@ -4,7 +4,7 @@ Chaîne : `process_pending` → `process_call` → `analyze_call` (LLM) → `syn
 
 - L'analyse passe par un outil dont le schéma d'entrée est celui de `CallAnalysis` : la sortie est
   donc du JSON structuré, validé par Pydantic (un réessai si invalide ou si l'outil n'est pas appelé).
-  `tool_choice` reste en `auto` : Sonnet 5.5 refuse l'outil forcé (`tool`/`any`, erreur 400) ;
+  `tool_choice` reste en `auto` : Sonnet 5.5 et 5.6 refusent l'outil forcé (`tool`/`any`, erreur 400) ;
   c'est le prompt système qui exige l'appel de l'outil.
 - Aucune dépendance LiveKit ; `anthropic` n'est importé que si aucun client n'est injecté.
 - La synchronisation Axonaut n'est **jamais** rejouée automatiquement (pour éviter les doublons
@@ -46,7 +46,9 @@ log = logging.getLogger("avp.postcall")
 
 ANALYSIS_TOOL_NAME = "enregistrer_analyse"
 PROMPT_FILE = "analyse_post_appel.md"
-MAX_TOKENS = 4096
+# La réflexion (toujours active sur Sonnet 5.6) compte dans cette limite : large marge, sous le seuil
+# de 21 333 au-delà duquel le SDK exige le streaming. On ne paie que les tokens réellement produits.
+MAX_TOKENS = 16000
 
 OUTCOME_LABELS: dict[CallOutcome, str] = {
     CallOutcome.NON_DECROCHE: "non décroché",
@@ -407,7 +409,8 @@ async def analyze_call(
                 max_tokens=MAX_TOKENS,
                 system=system,
                 tools=[tool],
-                tool_choice={"type": "auto"},  # outil forcé refusé par Sonnet 5.5 (400)
+                tool_choice={"type": "auto"},  # outil forcé refusé par Sonnet 5.5 et 5.6 (400)
+                output_config={"effort": settings.llm_analysis_effort},
                 messages=messages,
             )
             block = _find_tool_use(response)

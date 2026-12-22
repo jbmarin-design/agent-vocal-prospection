@@ -43,7 +43,7 @@ COST_RATES: dict[str, float] = {
     "stt_usd_per_min": 0.0077,  # Deepgram nova-3 streaming
     "llm_realtime_in_usd_per_mtok": 1.0,  # Claude Haiku 4.5
     "llm_realtime_out_usd_per_mtok": 5.0,
-    "llm_analysis_in_usd_per_mtok": 2.0,  # Claude Sonnet 5.5 (post-appel, rapport)
+    "llm_analysis_in_usd_per_mtok": 2.0,  # Claude Sonnet 5.6 (post-appel, rapport)
     "llm_analysis_out_usd_per_mtok": 10.0,
     "tts_cartesia_usd_per_1k_chars": 0.04,  # Cartesia sonic (ordre de grandeur)
     "tts_elevenlabs_usd_per_1k_chars": 0.06,  # ElevenLabs flash (ordre de grandeur)

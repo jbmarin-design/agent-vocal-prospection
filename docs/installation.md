@@ -30,7 +30,7 @@ Hébergement possible : un Proxmox existant (même LAN ou VLAN que le XiVO, de p
 
 | Service | Usage | Où créer la clé | Variable `.env` |
 |---|---|---|---|
-| **Anthropic** | LLM temps réel (Claude Haiku 4.5) et analyse post-appel (Claude Sonnet 5.5) | platform.claude.com → *Settings → Workspaces* (créer `agent-vocal`, onglet *Spend limits*), puis *Settings → API keys* (clé rattachée à ce workspace). Recharge automatique désactivée. | `ANTHROPIC_API_KEY` |
+| **Anthropic** | LLM temps réel (Claude Haiku 4.5) et analyse post-appel (Claude Sonnet 5.6) | platform.claude.com → *Settings → Workspaces* (créer `agent-vocal`, onglet *Spend limits*), puis *Settings → API keys* (clé rattachée à ce workspace). Recharge automatique désactivée. | `ANTHROPIC_API_KEY` |
 | **Deepgram** | Transcription temps réel (nova-3, français). 200 $ de crédit offert. | console.deepgram.com → *API Keys* (rôle *Member*) | `DEEPGRAM_API_KEY` |
 | **Cartesia** (défaut) | Synthèse vocale (plan Pro, usage commercial). Peut aussi transcrire : `STT_PROVIDER=cartesia`. | play.cartesia.ai → *API Keys*. Dans *Voices*, filtrer **French** et copier l'ID de la voix choisie. | `CARTESIA_API_KEY`, `CARTESIA_VOICE_ID` |
 | *ou* **ElevenLabs** | Synthèse vocale (alternative) | elevenlabs.io → *Profile → API Keys*. Choisir une voix française (ID). | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `TTS_PROVIDER=elevenlabs` |
