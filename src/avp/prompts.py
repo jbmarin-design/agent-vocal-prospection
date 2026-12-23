@@ -67,7 +67,7 @@ TEST_CAMPAIGN_PREFIXES: tuple[str, ...] = ("echo",)
 
 # Gabarits de la phrase d'ouverture (inclus dans la version des prompts).
 AGENT_NAME = "Sarah"
-OPENING_DISCLOSURE = f"Bonjour ! Ici {AGENT_NAME}, l'assistante virtuelle d'OpteoLink, les télécoms pro à Toulouse."
+OPENING_DISCLOSURE = f"Bonjour ! Ici {AGENT_NAME}, l'assistante virtuelle d'OpteoLink, téléphones et internet à Toulouse."
 # Seulement si le XiVO ne joue pas déjà son message d'annonce au décroché.
 OPENING_RECORDING = "Cet appel est enregistré."
 OPENING_ASK = "Pourrais-je parler {cible}, s'il vous plaît ?"

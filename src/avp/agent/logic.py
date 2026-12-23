@@ -172,7 +172,8 @@ def realtime_llm_options(settings: Settings) -> dict[str, Any]:
 _GOODBYE_PATTERNS = (
     r"au revoir",
     r"bonne (?:fin de )?(?:journ[ée]e|soir[ée]e|semaine)",
-    r"bon (?:apr[eè]s-midi|week-end|weekend)",
+    r"bon (?:apr[eè]s-midi|week-end|weekend)", r"bonnes f[êe]tes",
+    r"[àa] (?:bient[ôo]t|lundi|mardi|mercredi|jeudi|vendredi)\s*[.!]*$",
 )
 GOODBYE_TAIL_CHARS = 80
 GOODBYE_GRACE_S = 3.0
@@ -347,6 +348,11 @@ _COMPLAINT_PATTERNS = (
     r"ras[- ]le[- ]bol", r"ne (?:m['’]|nous )appelez plus", r"retirez", r"bloctel", r"liste rouge",
     r"ne plus (?:[êe]tre )?(?:appel|d[ée]march)",
 )
+# « Je suis prudente avec le démarchage, mais Monsieur Marin peut me rappeler mardi » : elle veut être rappelée (essai du 23/12).
+_CALLBACK_PATTERNS = (
+    r"rappelez[- ](?:moi|nous)\b", r"\b(?:peut|peuvent|pouvez|pourrait|pourriez) (?:me |nous )rappeler",
+    r"veux bien (?:[êe]tre rappel|qu['’][^.?!]{0,30}rappelle)",
+)
 COMPLAINT_HINT = (
     "La personne se plaint du démarchage ou ne veut plus être appelée. Ne vous présentez pas, "
     "ne proposez rien, aucun argument : excusez-vous du dérangement en une phrase courte, dites que vous "
@@ -402,10 +408,13 @@ def is_complaint(text: str) -> bool:
 
     Haiku enchaînait sur sa présentation malgré la consigne (simulations du 19/10) : on lui donne
     alors une consigne ciblée pour cette réplique (agents.AgentAppel, simulation).
+    Une personne qui propose elle-même d'être rappelée ne s'oppose pas ; une opposition explicite l'emporte toujours.
     """
     import re
 
     t = (text or "").lower()
+    if any(re.search(p, t) for p in _CALLBACK_PATTERNS) and not is_optout_request(t):
+        return False
     return any(re.search(p, t) for p in _COMPLAINT_PATTERNS)
 
 

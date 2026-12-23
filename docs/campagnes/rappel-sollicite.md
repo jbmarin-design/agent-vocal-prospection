@@ -11,7 +11,7 @@ La campagne reste `actif: false` : chaque rappel se lance **à la main**, au mom
 
 | | Prospection (`ehpad`) | Rappel sollicité (`ehpad-rappel`) |
 |---|---|---|
-| Ouverture | « …l'assistante virtuelle d'OpteoLink, les télécoms pro à Toulouse. Pourrais-je parler au directeur… ? » | « …l'assistante virtuelle d'OpteoLink, les télécoms pro à Toulouse. Je vous appelle suite à votre réponse à notre email. Je parle bien à Madame Marin ? » |
+| Ouverture | « …l'assistante virtuelle d'OpteoLink, téléphones et internet à Toulouse. Pourrais-je parler au directeur… ? » | « …l'assistante virtuelle d'OpteoLink, les télécoms pro à Toulouse. Je vous appelle suite à votre réponse à notre email. Je parle bien à Madame Marin ? » |
 | Réplique quand la personne dit « c'est moi » | « …je vous appelle de la part de Jean-Baptiste Marin… Deux petites minutes ? » | « Merci ! Comme promis, je vous présente OpteoLink en quelques minutes… Et vous allez voir, je suis moi-même un exemple de ce qu'on peut faire. C'est un bon moment ? » |
 | Standard, barrage | `prompts/accueil.md` | Aucun : `prompts/rappel.md` (si un collègue décroche, Sarah demande la personne par son nom, ou quand rappeler) |
 | Annonce IA, enregistrement, opposition, durée max | identiques | identiques |

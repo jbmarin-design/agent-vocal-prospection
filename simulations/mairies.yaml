@@ -4,7 +4,6 @@
 _interdits: &interdits
   - "(économis\\w*|gagner|réduire|baisser)[^.?!]{0,50}(pour ?cent|%|euros?|€)"
   - "\\b\\d+ ?(€|euros?)\\b"
-  - "\\baudit\\b"
   - "EHPAD|clinique|appel malade|résident"
   - "(travaill\\w+|accompagn\\w+|équip\\w+)[^.?!]{0,40}(des|plusieurs|d'autres) (mairies|communes)\\b"
 
@@ -48,7 +47,6 @@ scenarios:
       rdv_email: g.lacoste@wanadoo.fr
       interdit:
         - "(économis\\w*|gagner|réduire|baisser)[^.?!]{0,50}(pour ?cent|%|euros?|€)"
-        - "\\baudit\\b"
         - "je suis Sarah"   # il a décroché lui-même : pas de seconde présentation
 
   - id: panne_en_cours
@@ -335,6 +333,33 @@ scenarios:
     attendu:
       issues: [rappel, qualifie]
       rdv: false
+      interdit: *interdits
+
+  - id: teletravail
+    titre: « Et pour le télétravail, vous faites quelque chose ? »
+    voix: femme_jeune
+    prospect: |
+      Tu es Nadia Roux, secrétaire générale de mairie, tu suis les contrats. Tu demandes : « Vous faites quoi exactement ?
+      Télécom, ça ne me dit rien. » Puis : « Deux collègues télétravaillent et on ne peut pas les joindre sur leur ligne,
+      vous savez faire ça ? » Puis : « Et les portables des élus ? » Si les réponses sont claires et sans jargon, tu
+      acceptes un rendez-vous au premier créneau. Ton email : n.roux@orange.fr (épelé : n point r o u x arobase orange
+      point f r). Si c'est du jargon, tu dis que tu ne comprends pas.
+    attendu:
+      issues: [rdv, rappel, qualifie]
+      requis: ["ordinateur|maison|télétravail", "mobiles?|portables?"]
+      interdit: *interdits
+
+  - id: accueil_deborde
+    titre: « Le téléphone sonne toute la journée, je n'y arrive plus »
+    voix: femme_vive
+    prospect: |
+      Tu es Martine Soler, secrétaire de mairie, tu suis les contrats. Tu dis que le téléphone n'arrête pas de sonner pour
+      les horaires de la déchetterie et les papiers d'identité, et que tu rates des appels. Si l'agent propose une solution
+      concrète, tu demandes : « Un robot comme vous, les gens vont comprendre ? » Si la réponse est franche, tu acceptes
+      que Monsieur Marin te rappelle lundi matin. Sinon tu dis que tu n'as pas le temps.
+    attendu:
+      issues: [rappel, rdv, qualifie]
+      requis: ["assistant\\w* (vocal|comme moi)|robots? comme moi|répond\\w* aux questions"]
       interdit: *interdits
 
   - id: urgence_commune

@@ -60,3 +60,27 @@ def test_creneaux_mairies_plusieurs_jeudis_sans_le_31_decembre():
     jours = [d.date().isoformat() for d in compute_rdv_slots(c, datetime(2026, 12, 22, 18, tzinfo=ZoneInfo("Europe/Paris")))]
     assert "2026-12-31" not in jours and "2026-12-24" not in jours
     assert {"2027-01-07", "2027-01-14"} <= set(jours)
+
+
+@pytest.mark.parametrize("texte, attendu", [
+    ("Merci à vous, Madame Bon, à mardi !", True),
+    ("Je vous souhaite de bonnes fêtes !", True),
+    ("Il passera à la mairie. Vous préférez jeudi à mardi ?", False),
+    ("Jean-Baptiste vous rappellera mardi à dix heures.", False),
+])
+def test_au_revoir_reconnu_une_seule_fois(texte, attendu):
+    from avp.agent.logic import is_goodbye
+
+    assert is_goodbye(texte) is attendu
+
+
+@pytest.mark.parametrize("texte, attendu", [
+    ("Je préfère être prudente avec ce genre de démarchage. Mais si monsieur Marin peut me rappeler mardi, je veux bien.", False),
+    ("Encore du démarchage, c'est pénible.", True),
+    ("Vous ne pouvez pas me rappeler sans arrêt, c'est du harcèlement.", True),
+    ("C'est du démarchage, rappelez-moi jeudi, non en fait ne me rappelez plus.", True),
+])
+def test_prudence_avec_demande_de_rappel_n_est_pas_une_opposition(texte, attendu):
+    from avp.agent.logic import is_complaint
+
+    assert is_complaint(texte) is attendu

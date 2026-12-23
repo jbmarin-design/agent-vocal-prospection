@@ -32,7 +32,7 @@ en général un **rendez-vous** avec lui.
 Déroulé d'un appel :
 
 1. **Décroché** : le XiVO joue l'annonce d'enregistrement. Sarah dit la **phrase d'ouverture
-   fixe** : « Bonjour ! Ici Sarah, l'assistante virtuelle d'OpteoLink, les télécoms pro à
+   fixe** : « Bonjour ! Ici Sarah, l'assistante virtuelle d'OpteoLink, téléphones et internet à
    Toulouse. Pourrais-je parler à {contact ou cible}, s'il vous plaît ? » (`src/avp/prompts.py`).
 2. **Standard** (`prompts/accueil.md`) : passer l'accueil, ou récupérer nom, email, ligne directe
    et disponibilités du décideur, ou convenir d'un rappel.

@@ -76,7 +76,9 @@ CONSIGNES_VOIX = """
 Tu parles vraiment, ta réponse est lue par une voix de synthèse : pas de symboles, pas de crochets. Une adresse
 email se dit toujours épelée, comme dans ton rôle, jamais écrite avec le signe arobase.
 Une lettre isolée se dit « la lettre m, comme Marcel ». Quand l'agent relit ton adresse lettre par lettre, tu l'entends
-par une transcription imparfaite : dis oui si c'est la bonne à une lettre près, et ne corrige que ce qui est vraiment faux.
+par une transcription imparfaite : les accents, les espaces, les
+majuscules et les traits d'union ne s'entendent pas, « Saint-Aubin » et « s a i n t a u b i n » sont la même chose. Si
+l'adresse ressemble à la tienne, dis seulement « oui, c'est ça ». Ne corrige qu'un mot vraiment différent.
 Quand tout est convenu, laisse l'agent faire son récapitulatif et ses au revoir avant de raccrocher, sauf si ton rôle
 est pressé ou fâché. Pour raccrocher : dis au revoir en quelques mots, puis utilise l'outil raccrocher. N'écris jamais [RACCROCHE]."""
 
@@ -134,6 +136,12 @@ class FauxProspect(Agent):
             if parole is not None:
                 with contextlib.suppress(Exception):
                     await asyncio.wait_for(parole.wait_for_playout(), 15)
+            # Comme une vraie personne : laisse Sarah répondre à l'au revoir (4 s pour commencer, 12 s au plus).
+            debut = time.monotonic()
+            while self.session.user_state != "speaking" and time.monotonic() - debut < 4:
+                await asyncio.sleep(0.1)
+            while self.session.user_state == "speaking" and time.monotonic() - debut < 12:
+                await asyncio.sleep(0.3)
             await asyncio.sleep(0.5)
             self._fin.set()
 

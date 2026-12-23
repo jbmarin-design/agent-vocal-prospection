@@ -52,7 +52,7 @@ async def test_rdv_de_bout_en_bout(tmp_path: Path):
         agent=[
             [text("Bonjour Madame, je suis Sarah, l'assistante virtuelle d'OpteoLink, une intelligence "
                   "artificielle. Vous avez deux minutes ?")],
-            [text("Merci beaucoup, à mardi."), tool("terminer_appel", issue="rdv", resume="RDV mardi")],
+            [text("Merci beaucoup, le rendez-vous est pris."), tool("terminer_appel", issue="rdv", resume="RDV mardi")],
         ],
         prospect=["Oui, c'est moi la directrice, je vous écoute.", "Oui, mardi dix heures, i.marin@laposte.net, c'est bon."],
         analysis={"score": "chaud", "score_num": 85, "resume": "RDV pris.",
