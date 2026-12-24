@@ -26,7 +26,7 @@ from livekit.agents import Agent, RunContext, StopResponse, ToolError, function_
 
 from ..livekit_admin import participant_identity_for
 from ..models import CallOutcome
-from ..prompts import CLOSING_LINE, build_instructions, decider_hook_line
+from ..prompts import CLOSING_LINE, build_instructions, decider_hook_line, reception_pitch_hint
 from .logic import (
     COMPLAINT_HINT,
     END_OUTCOMES,
@@ -42,6 +42,7 @@ from .logic import (
     is_optout_request,
     is_self_identification,
     looks_like_voicemail,
+    needs_reception_pitch,
     pick_acknowledgement,
     pronounce_fr,
     spell_letters_fr,
@@ -87,6 +88,14 @@ def _last_agent_text(session) -> str:
         if m.role == "assistant":
             return m.text_content or ""
     return ""
+
+
+def _agent_texts(session) -> list[str]:
+    try:
+        return [i.text_content or "" for i in session.history.items
+                if getattr(i, "type", "") == "message" and i.role == "assistant"]
+    except Exception:  # pragma: no cover
+        return []
 
 
 async def finish_call(session, ud: CallUserData, reason: str) -> None:
@@ -174,6 +183,16 @@ class _BaseProspectAgent(Agent):
             self.session.say(decider_hook_line(ud.campaign), allow_interruptions=True)
             logger.info("décideur en ligne dès le décroché : réplique fixe")
             raise StopResponse()
+        if (ud.campaign.motif_accueil and not (ud.hangup_requested or ud.closing or after_hold)
+                and not ud.state.decision_maker_reached and not ud.reception_pitch_done
+                and needs_reception_pitch(text, _agent_texts(self.session), ud.user_turns)):
+            # Personne absente, message ou mail : le motif est dit tout de suite, Claude ajoute sa question.
+            ud.reception_pitch_done = True
+            ud.strip_interjection = False
+            turn_ctx.add_message(role="system", content=reception_pitch_hint(ud.campaign))
+            self.session.say(ud.campaign.motif_accueil.strip(), allow_interruptions=True)
+            logger.info("accueil : motif dit par une phrase fixe")
+            return
         if not ud.settings.acquiescements or ud.hangup_requested or ud.closing:
             return
         ack = pick_acknowledgement(text, ud.last_ack)

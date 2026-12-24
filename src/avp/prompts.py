@@ -226,6 +226,17 @@ def decider_hook_line(campaign: Campaign) -> str:
     return DECIDER_HOOK_LINE.format(motif=campaign.motif_appel.strip().rstrip("."))
 
 
+def reception_pitch_hint(campaign: Campaign) -> str:
+    """Consigne de la réplique qui suit la phrase fixe dite à l'accueil (`motif_accueil`)."""
+    return (
+        f"Vous venez de dire à l'instant : « {campaign.motif_accueil.strip()} » Ne le redites pas et ne reparlez pas "
+        "de l'offre. Enchaînez sans remercier, par une seule phrase de quinze mots au plus, qui demande seulement ce "
+        "qui manque parmi le nom, les jours de présence et l'adresse email. Le nom et les jours déjà donnés ne se redemandent "
+        "pas : il ne manque alors que l'adresse. Une adresse déjà donnée se relit une fois. S'il ne manque rien, dites ce "
+        "qui est convenu."
+    )
+
+
 def template_variables(
     campaign: Campaign,
     prospect: Prospect,

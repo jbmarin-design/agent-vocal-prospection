@@ -75,6 +75,7 @@ class CallUserData:
     closing: bool = False  # au revoir final en cours (finish_call)
     last_ack: str = ""  # dernier acquiescement dit (pour varier)
     strip_interjection: bool = False  # un acquiescement vient d'être dit : épurer le début de la réponse
+    reception_pitch_done: bool = False  # motif fixe dit à l'accueil (une seule fois par appel)
     opening_done: bool = False  # phrase d'ouverture lancée : avant, Claude ne répond à rien
     finalized: bool = False
     usage: dict[str, Any] = field(default_factory=dict)
@@ -416,6 +417,40 @@ def is_complaint(text: str) -> bool:
     if any(re.search(p, t) for p in _CALLBACK_PATTERNS) and not is_optout_request(t):
         return False
     return any(re.search(p, t) for p in _COMPLAINT_PATTERNS)
+
+
+_RECEPTION_PATTERNS = (
+    r"\b(?:n['’]est|est|sera) pas (?:encore )?(?:l[àa]|disponible|joignable|pr[ée]sente?)\b", r"\b(?:il|elle) revient\b",
+    r"\babsente?\b", r"\ben (?:r[ée]union|cong[ée]s?|rendez-vous|d[ée]placement)\b",
+    r"\b(?:il|elle|maire) (?:n['’])?est (?:l[àa]|pr[ée]sente?) (?:que )?(?:le|les|lundi|mardi|mercredi|jeudi|vendredi)\b",
+    r"\b(?:laisser?|prendre?|prends|transmett\w+|transmets) (?:lui )?(?:un |le |votre )?message", r"\blui transmett\w+|\blui transmets",
+    r"\benvoye[zr]\b[^.?!]{0,30}\b(?:e-?mail|mail|courriel)",
+)
+# Pressée, urgence, panne, refus : pas de présentation, Claude applique les règles prévues.
+_RECEPTION_BLOCKERS = (
+    r"pas le temps", r"du monde", r"\burgen\w+", r"\bpanne\b", r"coup[ée]", r"int[ée]ress", r"mauvais num[ée]ro",
+    r"au revoir", r"bonne journ[ée]e", r"\bne quittez pas\b", r"je vous (?:le |la )?passe",
+)
+RECEPTION_MAX_TURNS = 3
+
+
+def needs_reception_pitch(text: str, spoken: Iterable[str], user_turns: int) -> bool:
+    """Vrai si l'accueil annonce une absence, prend un message ou demande un mail, sans connaître le motif.
+
+    Le motif (`campaign.motif_accueil`) est alors dit par le programme : malgré trois corrections des
+    consignes, Sarah demandait l'adresse sans dire à quoi elle servait (essais du 23/12).
+    `spoken` : répliques déjà dites par Sarah ; une fois l'audit cité, on ne le répète pas.
+    """
+    import re
+
+    t = (text or "").lower()
+    # « Pas le temps, envoyez un mail à… » : le mail part quand même, autant que l'accueil sache pourquoi.
+    blockers = _RECEPTION_BLOCKERS[1:] if re.search(_RECEPTION_PATTERNS[-1], t) else _RECEPTION_BLOCKERS
+    if user_turns > RECEPTION_MAX_TURNS or is_complaint(t) or any(re.search(p, t) for p in blockers):
+        return False
+    if any("audit" in (s or "").lower() for s in spoken):
+        return False
+    return any(re.search(p, t) for p in _RECEPTION_PATTERNS)
 
 
 _DICTATION_PATTERNS = (r"[ée]pel", r"e-?mail", r"adresse (?:mail|[ée]lectronique)", r"arobase", r"c['’]est bien [çc]a")

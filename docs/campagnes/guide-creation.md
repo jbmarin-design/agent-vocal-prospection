@@ -84,6 +84,7 @@ campagne**, dont les valeurs par défaut redonnent mot pour mot le texte EHPAD :
 | Champ | Où il est dit | Défaut (EHPAD) |
 |---|---|---|
 | `motif_appel` | Réplique fixe quand le décideur décroche lui-même (`decider_hook_line`) et étape 1 de `decideur.md` : « Merci ! Alors, je vous appelle de la part de Jean-Baptiste Marin… **{motif_appel}**. Est-ce que vous auriez deux petites minutes ? » | « au sujet des télécoms de votre établissement » |
+| `motif_accueil` | Phrase fixe dite à l'accueil quand la personne cherchée est absente, qu'on prend un message ou qu'on demande un mail ; Claude ajoute ensuite sa question | vide : pas de phrase fixe |
 | `proposition.nom` | `decideur.md` : « Proposer **l'audit** », « une question sur **l'audit** », « relie l'irritant **à l'audit** » (contraction à/au/aux automatique), « **l'audit** dira précisément ce qui peut être amélioré » | « l'audit » |
 | `proposition.exemple` | Exemple oral de la proposition (`decideur.md` étape 6, `base.md` exemples) : « C'est très fréquent. **{exemple}** » | « Jean-Baptiste peut passer faire le point gratuitement, sur place : ça vous intéresserait ? » |
 | `proposition.detail` | « Le détail, **{detail}**, seulement si on vous le demande » | « visite, compte rendu, coûts et économies possibles » |

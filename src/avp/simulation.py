@@ -36,6 +36,7 @@ from .agent.logic import (
     is_hold_line,
     is_optout_request,
     is_self_identification,
+    needs_reception_pitch,
     realtime_llm_options,
 )
 from .config import Settings, get_settings
@@ -49,7 +50,7 @@ from .models import (
     TranscriptTurn,
 )
 from .postcall import analyze_call, apply_analysis
-from .prompts import CLOSING_LINE, build_instructions, decider_hook_line, opening_line
+from .prompts import CLOSING_LINE, build_instructions, decider_hook_line, opening_line, reception_pitch_hint
 
 HANGUP_MARK = "[RACCROCHE]"
 PICKUP_LINE = "Allô ?"
@@ -312,6 +313,15 @@ async def run_scenario(
             last_agent = next((t.text for t in reversed(transcript) if t.role == "agent"), "")
             if is_hold_line(last_agent):
                 system.append({"type": "text", "text": NEW_PERSON_HINT})
+            pitch = ""
+            if (campaign.motif_accueil and not is_hold_line(last_agent) and not state.decision_maker_reached
+                    and needs_reception_pitch(reply, [t.text for t in transcript if t.role == "agent"],
+                                              sum(1 for t in transcript if t.role == "prospect") - 1)):
+                # même phrase fixe qu'en appel réel (AgentAppel), Claude ajoute sa question
+                pitch = campaign.motif_accueil.strip()
+                say("agent", pitch)
+                prospect_msgs.append({"role": "user", "content": pitch})
+                system.append({"type": "text", "text": reception_pitch_hint(campaign)})
             for _attempt in range(2):
                 resp = await client.messages.create(
                     model=settings.llm_realtime_model, max_tokens=200,
@@ -319,6 +329,9 @@ async def run_scenario(
                     tools=AGENT_TOOLS, messages=agent_msgs, extra_body=extra_body or None,
                 )
                 text, uses = _texts(resp.content), _tool_uses(resp.content)
+                if pitch:
+                    agent_msgs.append({"role": "assistant", "content": pitch})
+                    pitch = ""
                 agent_msgs.append({"role": "assistant", "content": _block_dicts(resp.content) or text or "…"})
                 if text:
                     say("agent", text)

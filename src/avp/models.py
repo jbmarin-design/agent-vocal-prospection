@@ -208,6 +208,9 @@ class Campaign(BaseModel):
     # Tournures du prompt commun propres à l'offre ; défauts = campagne EHPAD
     # (docs/campagnes/guide-creation.md § 2).
     motif_appel: str = "au sujet des télécoms de votre établissement"  # « je vous appelle … »
+    # Motif dit tel quel à l'accueil quand la personne cherchée est absente (agent.logic.needs_reception_pitch).
+    # Vide : pas de phrase fixe, Claude répond seul.
+    motif_accueil: str = ""
     proposition: Proposition = Field(default_factory=Proposition)
     presentation_entreprise: str = "un acteur local basé à Toulouse, dix-huit ans d'expérience en téléphonie"
     qualification: list[QualificationQuestion] = Field(default_factory=list)

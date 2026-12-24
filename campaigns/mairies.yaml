@@ -20,6 +20,11 @@ cible:
 
 motif_appel: "au sujet du téléphone et d'internet de la commune"
 
+# Dit tel quel, une fois, quand l'accueil annonce une absence, prend un message ou demande un mail (accord de JB, 24/12).
+motif_accueil: >-
+  D'accord. C'est pour un audit offert : Jean-Baptiste regarde vos factures de téléphone, d'internet et de mobiles,
+  et vous dit ce qui ne sert plus.
+
 proposition:
   nom: "l'audit offert de vos téléphones et d'internet"
   exemple: "Jean-Baptiste vous offre un audit complet, technique et financier : internet, Wi-Fi, lignes de la mairie, de l'école, des alarmes. Ça vous intéresserait ?"
@@ -265,13 +270,10 @@ instructions_specifiques: >-
   l'alarme ou de l'ascenseur, un vieux fax encore facturé. Choisissez ceux qui vont avec ce que la personne vient de dire,
   puis demandez comment ça se passe chez elle. N'enchaînez pas les exemples comme une liste. Exceptions : la personne est
   pressée ou refuse ; là, une seule phrase suffit, « c'est pour un audit offert de vos téléphones et d'internet ».
-  Si la personne prend un message, demande un mail ou n'est pas celle qui suit les contrats, donnez-lui avant de conclure
-  de quoi le répéter, en une phrase : « C'est pour un audit offert : Jean-Baptiste regarde vos lignes et vos factures de
-  téléphone et d'internet, et vous dit ce qui ne sert plus. » Dites-le avant de
-  demander une adresse ou de remercier, une seule fois. Par exemple, le maire est absent et vous avez son nom et ses jours :
-  « C'est pour un audit offert : on regarde vos lignes et vos factures de téléphone et d'internet, et on vous dit ce qui ne
-  sert plus. Jean-Baptiste rappellera Monsieur Delpech mardi. À quelle adresse peut-il lui écrire ? » De même si on vous
-  renvoie vers l'intercommunalité : l'audit concerne aussi les lignes restées à la commune, dites-le.
+  Personne absente, message ou mail : le motif de l'audit est en général dit automatiquement. S'il vient de l'être, ne le
+  répétez pas, demandez seulement ce qui manque ; sinon, dites-le en une phrase avant de demander une adresse. Si on vous
+  renvoie vers l'intercommunalité : il reste souvent des lignes à la commune. Avant de conclure, dites : « Pour les
+  lignes restées chez vous, Jean-Baptiste offre un audit : il regarde vos factures et vous dit ce qui ne sert plus. »
   Si on vous pose une question, répondez-y avant d'en poser une autre. Si on vous dit ne pas vouloir parler à une
   machine, proposez aussitôt que Jean-Baptiste rappelle, sans redemander qui suit les contrats.
   Retenez ce qu'on vous a déjà dit, un nom, un jour de présence, et servez-vous-en. Retenez qui vous parle : si la personne est le maire, ne demandez jamais quand le maire est là.
